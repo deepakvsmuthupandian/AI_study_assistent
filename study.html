@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study — AI Study Assistant</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="shell">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <span class="brand-mark">AI</span>
+      Study Assistant
+    </a>
+    <span class="eyebrow">No API keys · Runs locally</span>
+  </div>
+</header>
+
+<main class="app-shell">
+  <h1 class="page-title">Study session</h1>
+  <p class="page-sub">Upload a PDF, then ask questions or generate a summary, key points, and a quiz from it.</p>
+
+  <!-- STEP 1: Upload -->
+  <section class="panel">
+    <h2><span class="step">Step 1</span> Upload your document</h2>
+    <p class="hint">PDF only, processed entirely in your browser — nothing is uploaded to a server.</p>
+
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept="application/pdf" multiple>
+      <div class="dz-icon">📄</div>
+      <div class="dz-main">Click to choose a PDF, or drag one here</div>
+      <div class="dz-sub">You can add more than one file</div>
+    </label>
+
+    <div class="progress" id="progressWrap" style="display:none;">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+  </section>
+
+  <!-- STEP 2: Ask -->
+  <section class="panel">
+    <h2><span class="step">Step 2</span> Ask a question</h2>
+    <p class="hint">Ask about anything in the uploaded document — the answer is pulled directly from the text.</p>
+
+    <div class="ask-row">
+      <input type="text" id="questionInput" placeholder="e.g. What is the main cause of...?" disabled>
+      <button class="btn btn-primary" id="askBtn" disabled>Ask</button>
+    </div>
+    <div class="suggest-row" id="suggestRow"></div>
+
+    <div id="answerArea"></div>
+  </section>
+
+  <!-- STEP 3: Study tools -->
+  <section class="panel">
+    <h2><span class="step">Step 3</span> Study tools</h2>
+    <p class="hint">Generate a summary, extract key points, or build a quiz from the whole document.</p>
+
+    <div class="tools-row">
+      <button class="btn btn-secondary" id="summaryBtn" disabled>📝 Generate Summary</button>
+      <button class="btn btn-secondary" id="keypointsBtn" disabled>📌 Extract Key Points</button>
+      <button class="btn btn-secondary" id="quizBtn" disabled>🧠 Generate Quiz</button>
+      <button class="btn btn-secondary" id="exportBtn" disabled>📄 Export Summary</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="keypoints">Key Points</button>
+      <button class="tab" data-tab="quiz">Quiz</button>
+    </div>
+
+    <div class="tab-panel" id="tab-summary">
+      <div class="empty-state">Upload a document, then click "Generate Summary".</div>
+    </div>
+    <div class="tab-panel" id="tab-keypoints" hidden>
+      <div class="empty-state">Key points will appear here.</div>
+    </div>
+    <div class="tab-panel" id="tab-quiz" hidden>
+      <div class="empty-state">Your quiz will appear here.</div>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">No document loaded</span>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="js/pdfReader.js"></script>
+<script src="js/nlpEngine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
