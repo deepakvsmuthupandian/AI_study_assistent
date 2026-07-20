@@ -1,4 +1,4 @@
-# AI Study Assistant (RAG) — No API Keys
+# AI Study Assistant (RAG) 
 
 A fully client-side study tool: upload a PDF, ask questions about it, generate
 a summary, extract key points, and build a quiz — all running locally in your
